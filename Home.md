@@ -75,76 +75,124 @@ The same example with the addition of "Exploitability: Functional, Remediation L
 CVSS:3.0/S:U/AV:N/AC:L/PR:H/UI:N/C:L/I:L/A:N/E:F/RL:X
 
 ###Ouput
+You can now get some informations :
 
-####Scores
-
-Get scores of every piece of the vector (array());
+Get weight of every piece of the vector (array());
 ```php
-print_r($cvss->scores);
+print_r($cvss->getWeight());
 /*
-Array
-(
-    [AV] => 0.85
-    [AC] => 0.44
-    [PR] => 0.27
-    [UI] => 0.62
-    [C] => 0.22
-    [I] => 0.22
-    [A] => 0
-    [E] => 0.94
-    [RL] => 0.97
-    [CR] => 0.5
-    [IR] => 0.5
-    [MAV] => 0.62
-    [MAC] => 0.44
-    [MPR] => 0.62
-    [MUI] => 0.85
-    [MC] => 0.22
-    [MI] => 0.22
-    [MA] => 0.22
-    [RC] => 1
-    [AR] => 1
-)*/
-
-####Sub Scores
-
-Sub Scores used to calculate Scores in formula.
-
-```php
-print_r($cvss->calcul);
-/*
-Array
-(
-    [ISCbase] => 0.3916
-    [ISC] => 2.514072
-    [ESC] => 0.514634472
-    [BS] => 3.1
-    [TS] => 2.9
-    [MESC] => 1.181753232
-    [ISCmodified] => 0.382162
-    [MISS] => 2.45348004
-    [ES] => 3.4
-)
+array (size=20)
+  'AV' => float 0.85
+  'AC' => float 0.44
+  'PR' => float 0.27
+  'UI' => float 0.62
+  'C' => float 0.22
+  'I' => float 0.22
+  'A' => float 0
+  'E' => float 0.94
+  'RL' => float 0.97
+  'CR' => float 0.5
+  'IR' => float 0.5
+  'MAV' => float 0.62
+  'MAC' => float 0.44
+  'MPR' => float 0.62
+  'MUI' => float 0.85
+  'MC' => float 0.22
+  'MI' => float 0.22
+  'MA' => float 0.22
+  'RC' => float 1
+  'AR' => float 1
 */
 ```
 
-####Formula
-Formula can be complex. An update could be implemented to show formula with name.
-
+Get scores used in scores (array());
 ```php
-print_r($cvss->formula);
+print_r($cvss->getScores());
+/*
+array (size=7)
+  'baseScore' => float 6.7
+  'impactSubScore' => float 5.7576309677951
+  'exploitabalitySubScore' => float 0.3924228
+  'temporalScore' => string 'NA' (length=2)
+  'envScore' => string 'NA' (length=2)
+  'envModifiedImpactSubScore' => string 'NA' (length=2)
+  'overallScore' => float 6.7
+*/
+```
+
+Get scores with label (en_US) used in scoresLabel (array());
+```php
+print_r($cvss->getScoresLabel());
+/*
+array (size=7)
+  'Base Score' => float 6.7
+  'impact SubScore' => float 5.7576309677951
+  'Exploitabality Sub Score' => float 0.3924228
+  'Temporal Score' => string 'NA' (length=2)
+  'Environmental Score' => string 'NA' (length=2)
+  'Environmental Modified Impact SubScore' => string 'NA' (length=2)
+  'Overall CVSS Score' => float 6.7
+*/
+```
+
+Get sub scores used in sub_scores (array());
+```php
+print_r($cvss->getScores());
+/*
+array (size=9)
+  'impactSubScoreMultiplier' => float 0.8064
+  'impactSubScore' => float 5.7576309677951
+  'exploitabalitySubScore' => float 0.3924228
+  'baseScore' => float 6.7
+  'temporalScore' => float 6.7
+  'envModifiedExploitabalitySubScore' => float 0.3924228
+  'envImpactSubScoreMultiplier' => float 0.8064
+  'envModifiedImpactSubScore' => float 5.7576309677951
+  'envScore' => float 6.7
+*/
+```
+
+Get sub scores with label (en_US) used in sub_scoresLabel (array());
+```php
+print_r($cvss->getScoresLabel());
+/*
+array (size=9)
+  'Impact SubScore Multiplier' => float 0.8064
+  'impact SubScore' => float 5.7576309677951
+  'Exploitabality Sub Score' => float 0.3924228
+  'Base Score' => float 6.7
+  'Temporal Score' => float 6.7
+  'Environmental Modified Exploitabality SubScore' => float 0.3924228
+  'Environmental Impact SubScore Multiplier' => float 0.8064
+  'Environmental Modified Impact SubScore' => float 5.7576309677951
+  'Environmental Score' => float 6.7
+*/
+```
+
+
+Get Formula with detail
+```php
+print_r($cvss->getFormula());
 
 /*
-Array
-(
-    [ISCbase] => 1 - ( ( 1 - 0.22 ) * ( 1 - 0.22 ) * ( 1 - 0 ) )
-    [ISC] => 6.42 * 0.3916
-    [ESC] => 8.22 * 0.85 * 0.44 * 0.27 * 0.62
-    [BS] => round_up( min( 10 , 2.514072 + 0.514634472 ) )
-    [TS] => round_up( 3.1 * 0.94 * 0.97 * 1)
-    [MESC] => 8.22 * 0.62 * 0.44 * 0.62 * 0.85
-    [ISCmodified] => min( 0.915, 1 - ( ( 1 - 0.22 * 0.5 ) * ( 1 - 0.22 * 0.5 ) * ( 1 - 0.22 * 1 ) ) )
-    [MISS] => 6.42 * 0.382162
-    [ES] => round_up(min(10 , (2.45348004 + 1.181753232 ) * 0.94 * 0.97 * 1),1)
-) */
+    array (size=9)
+      'impactSubScoreMultiplier' => string '1 - ( ( 1 - 0.22 ) * ( 1 - 0.22 ) * ( 1 - 0 ) )' (length=47)
+      'impactSubScore' => string '6.42 * 0.3916' (length=13)
+      'exploitabalitySubScore' => string '8.22 * 0.85 * 0.44 * 0.27 * 0.62' (length=32)
+      'baseScore' => string 'roundUp( min( 10 , 2.514072 + 0.514634472 ) )' (length=45)
+      'temporalScore' => string 'roundUp( 3.1 * 0.94 * 0.97 * 1)' (length=31)
+      'envModifiedExploitabalitySubScore' => string '8.22 * 0.62 * 0.44 * 0.62 * 0.85' (length=32)
+      'envImpactSubScoreMultiplier' => string 'min( 0.915, 1 - ( ( 1 - 0.22 * 0.5 ) * ( 1 - 0.22 * 0.5 ) * ( 1 - 0.22 * 1 ) ) )' (length=80)
+      'envModifiedImpactSubScore' => string '6.42 * 0.382162' (length=15)
+      'envScore' => string 'roundUp(min(10 , (2.45348004 + 1.181753232 ) * 0.94 * 0.97 * 1),1)' (length=66)
+*/
+```
+
+Get the vector
+```php
+print $cvss->getVector();
+
+/* return a string :
+   CVSS:3.0/AV:N/AC:H/PR:H/UI:R/S:U/C:L/I:L/A:N/E:P/RL:W/CR:L/IR:L/MAV:A/MAC:H/MPR:L/MUI:N/MS:U/MC:L/MI:L/MA:L
+*/
 ```
